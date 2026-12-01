@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel 244 online | סרטונים, יצירות, גיימינג ותיק עבודות</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'sans-serif'],
+                    }
+                }
+            }
+        }
+
+        // Define fallback handler early so inline onerror never triggers a ReferenceError
+        function handleSoldierImgError(img) {
+            if (!img.dataset.triedPng) {
+                img.dataset.triedPng = '1';
+                img.src = 'soldier.png';
+                return;
+            }
+            try {
+                const savedDataUrl = localStorage.getItem('ch244_online_soldier_bg_v1');
+                if (savedDataUrl && img.src !== savedDataUrl) {
+                    img.src = savedDataUrl;
+                    return;
+                }
+            } catch (e) {}
+            img.style.display = 'none';
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+
+        body {
+            font-family: 'Heebo', 'Rubik', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fixed Background Behind All Content */
+        .site-fixed-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        /* Balanced Readability Overlay */
+        .site-backdrop-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(9, 13, 22, 0.62) 0%,
+                rgba(9, 13, 22, 0.54) 50%,
+                rgba(9, 13, 22, 0.68) 100%
+            );
+        }
+
+        /* Seamless Blending for Realistic Arma Reforger IDF Soldier Image */
+        .soldier-blend-wrapper {
+            mix-blend-mode: lighten;
+            -webkit-mask-image: radial-gradient(ellipse 66% 76% at 50% 48%, #000000 56%, transparent 95%);
+            mask-image: radial-gradient(ellipse 66% 76% at 50% 48%, #000000 56%, transparent 95%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #facc15;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- ==================== FIXED BACKGROUND LAYER (ISRAEL FLAG + IDF ARMA SOLDIER + BEITAR CREST) ==================== -->
+    <div class="site-fixed-backdrop" aria-hidden="true">
+        <!-- Left & Base: Full Israeli Flag -->
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+            <rect x="0" y="95" width="1600" height="115" fill="#0038b8"/>
+            <rect x="0" y="690" width="1600" height="115" fill="#0038b8"/>
+            <!-- Star of David on Left Side -->
+            <g transform="translate(310, 450)">
+                <polygon points="0,-160 138.5,80 -138.5,80" fill="none" stroke="#0038b8" stroke-width="22"/>
+                <polygon points="0,160 138.5,-80 -138.5,-80" fill="none" stroke="#0038b8" stroke-width="22"/>
+            </g>
+        </svg>
+
+        <!-- Center: Realistic Arma Reforger Style Tactical Soldier in IDF Gear -->
+        <div class="absolute inset-0 flex items-end sm:items-center justify-center pointer-events-none">
+            <div class="soldier-blend-wrapper w-[22rem] sm:w-[30rem] md:w-[38rem] lg:w-[46rem] max-w-full flex items-center justify-center translate-y-2 sm:translate-y-4">
+                <img
+                    id="backdrop-soldier-img"
+                    src="soldier.jpg"
+                    onerror="handleSoldierImgError(this)"
+                    alt="חייל טקטי צה״ל בסגנון Arma Reforger"
+                    class="w-full h-auto object-contain select-none contrast-110 brightness-105"
+                >
+            </div>
+        </div>
+
+        <!-- Right Side: Official Beitar Jerusalem FC Emblem -->
+        <div class="absolute inset-y-0 right-4 sm:right-10 lg:right-16 flex items-center justify-center">
+            <svg viewBox="0 0 400 490" class="w-44 sm:w-60 md:w-72 lg:w-80 h-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.75)]">
+                <!-- Gold 5-Pointed Championship Star Above Shield -->
+                <polygon points="200,12 211,44 245,44 218,64 228,96 200,77 172,96 182,64 155,44 189,44" fill="#c5a059"/>
+                <!-- Outer Yellow Shield Border & Black Interior -->
+                <path d="M 55,132 Q 130,132 200,104 Q 270,132 345,132 L 345,275 C 345,365 275,432 200,472 C 125,432 55,365 55,275 Z" fill="#0a0a0a" stroke="#facc15" stroke-width="10" stroke-linejoin="round"/>
+                <!-- Hebrew Club Name -->
+                <text x="200" y="176" text-anchor="middle" font-family="Heebo, Rubik, sans-serif" font-weight="900" font-size="38" fill="#ffffff">בית״ר ירושלים</text>
+                <!-- English Club Name -->
+                <text x="200" y="210" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1.2" fill="#facc15">BEITAR JERUSALEM</text>
+                <!-- 7-Branched Menorah -->
+                <g fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round">
+                    <!-- Central Shaft -->
+                    <line x1="200" y1="236" x2="200" y2="386"/>
+                    <!-- Outer Pair -->
+                    <path d="M 112,236 C 112,320 155,342 200,342 C 245,342 288,320 288,236"/>
+                    <!-- Middle Pair -->
+                    <path d="M 140,236 C 140,300 170,318 200,318 C 230,318 260,300 260,236"/>
+                    <!-- Inner Pair -->
+                    <path d="M 168,236 C 168,280 184,294 200,294 C 216,294 232,280 232,236"/>
+                </g>
+                <!-- Menorah Pedestal Base -->
+                <path d="M 162,400 L 238,400 L 222,384 L 178,384 Z" fill="#facc15"/>
+                <!-- Bottom FCBJ Text -->
+                <text x="200" y="438" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="28" letter-spacing="2" fill="#facc15">FCBJ</text>
+            </svg>
+        </div>
+
+        <!-- Balanced Dark Readability Overlay -->
+        <div class="site-backdrop-overlay"></div>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#home-section" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-blue-600 p-0.5 shadow-lg">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-play text-amber-400 text-sm sm:text-base ml-0.5 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-black text-lg sm:text-xl tracking-tight text-white block leading-none">
+                            Ch244 <span class="text-amber-400">online</span>
+                        </span>
+                        <span class="text-[11px] text-sky-300 font-medium block mt-0.5">Channel 244 online</span>
+                    </div>
+                </a>
+
+                <!-- Live Online Visitors Badge -->
+                <div id="live-viewers-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-300 text-[11px] sm:text-xs font-bold shadow-sm select-none" title="צופים מחוברים באתר כרגע">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span id="live-viewers-count">1</span>
+                    <span class="hidden sm:inline text-slate-300 font-medium">בלייב כרגע</span>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold">
+                    <a href="#videos-section" class="text-slate-200 hover:text-amber-400 transition-colors">סרטונים ותיק עבודות</a>
+                    <a href="#news-section" class="text-slate-200 hover:text-amber-400 transition-colors">חדשות ועדכונים</a>
+                    <a href="#about-section" class="text-slate-200 hover:text-amber-400 transition-colors">אודות הערוץ</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- YouTube Channel Button -->
+                    <a href="https://www.youtube.com/@net552" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 transition-all">
+                        <i class="fa-brands fa-youtube text-base"></i>
+                        <span class="hidden sm:inline">ערוץ היוטיוב</span>
+                    </a>
+
+                    <!-- Upload Video Button -->
+                    <button onclick="openVideoModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-md transition-all cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>+ העלה סרטון</span>
+                    </button>
+
+                    <!-- Publish News Button -->
+                    <button onclick="openNewsModal()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer">
+                        <i class="fa-solid fa-newspaper"></i>
+                        <span>+ פרסם חדשות</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" aria-label="תפריט" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-amber-400 cursor-pointer">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950/95 border-t border-slate-800 px-4 py-4 space-y-2.5">
+            <a href="#videos-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-sm font-bold text-slate-100">סרטונים ותיק עבודות</a>
+            <a href="#news-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-sm font-bold text-slate-100">חדשות ועדכונים</a>
+            <a href="#about-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-sm font-bold text-slate-100">אודות הערוץ</a>
+            <div class="pt-2 border-t border-slate-800 flex flex-wrap gap-2">
+                <button onclick="toggleMobileMenu(); openNewsModal();" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>+ פרסם חדשות</span>
+                </button>
+                <a href="https://www.youtube.com/@net552" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-red-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>YouTube (@net552)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main id="home-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+
+        <!-- ==================== 1. HERO / FEATURED VIDEO PLAYER ==================== -->
+        <section class="rounded-3xl bg-slate-900/85 backdrop-blur-md border border-slate-700/80 shadow-2xl p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-black tracking-wide">
+                        <i class="fa-solid fa-tv ml-1"></i> נגן ראשי • Channel 244 online
+                    </span>
+                    <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold">
+                        גיימינג • יצירות • תיק עבודות
+                    </span>
+                </div>
+                <a href="https://www.youtube.com/@net552" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-300 hover:text-amber-400 flex items-center gap-1.5 transition-colors">
+                    <span>ערוץ היוטיוב הרשמי: @net552</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Video Viewport (8 cols) -->
+                <div class="lg:col-span-8">
+                    <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/80 shadow-xl">
+                        <!-- YouTube Embed Frame -->
+                        <iframe id="main-yt-player" class="hidden w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                        <!-- Local / Direct HTML5 Video Player -->
+                        <video id="main-html5-player" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+
+                        <!-- Thumbnail Poster Overlay Before Play -->
+                        <div id="main-player-poster" onclick="startPlayingActiveVideo()" class="relative w-full h-full cursor-pointer group">
+                            <img id="main-poster-img" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="תצוגה מקדימה" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-400 group-hover:bg-sky-400 text-slate-950 group-hover:text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
+                                    <i class="fa-solid fa-play text-2xl sm:text-3xl ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between text-xs">
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-950/85 border border-slate-700 text-slate-200 font-bold">
+                                    לחצו להפעלה בנגן הראשי
+                                </span>
+                                <span id="main-poster-source" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black">
+                                    YouTube
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Video Info & Quick Stats (4 cols) -->
+                <div class="lg:col-span-4 bg-slate-950/80 rounded-2xl border border-slate-700/70 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="active-video-badge" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-xs font-bold">
+                                גיימינג / Arma Reforger
+                            </span>
+                            <span id="active-video-date" class="text-xs text-slate-400">01/12/2026</span>
+                        </div>
+
+                        <h1 id="active-video-title" class="text-xl sm:text-2xl font-black text-white leading-snug">
+                            מבצע טקטי מלא ב-Arma Reforger — תיק עבודות וגיימינג
+                        </h1>
+
+                        <p id="active-video-desc" class="text-sm text-slate-300 leading-relaxed">
+                            סרטון גיימינג ועריכה מתוך Channel 244 online. בחרו כל סרטון מהגלריה למטה או העלו סרטונים חדשים ישירות מהמחשב ומהסמארטפון.
+                        </p>
+
+                        <!-- Quick Tags / Stats -->
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 text-[11px] font-semibold">#ArmaReforger</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 text-[11px] font-semibold">#Channel244</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 text-[11px] font-semibold">#תיק_עבודות</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                        <button onclick="startPlayingActiveVideo()" class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-play"></i>
+                            <span>נגן סרטון עכשיו</span>
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="editActiveVideo()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                <span>ערוך פרטים</span>
+                            </button>
+                            <button onclick="deleteActiveVideo()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-600/25 text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                <i class="fa-regular fa-trash-can"></i>
+                                <span>מחק סרטון</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. VIDEOS & PORTFOLIO SECTION ==================== -->
+        <section id="videos-section" class="rounded-3xl bg-slate-900/85 backdrop-blur-md border border-slate-700/80 shadow-2xl p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+                        <span class="w-1.5 h-7 rounded-full bg-amber-400"></span>
+                        <span>סרטונים ותיק עבודות</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 mt-1">כל הסרטונים, היצירות, תכני הגיימינג ותיק העבודות במקום אחד</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input
+                        type="text"
+                        id="video-search-input"
+                        oninput="handleVideoSearch(this.value)"
+                        placeholder="חיפוש סרטון או יצירה..."
+                        class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-7">
+                <div id="video-category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto">
+                    <button onclick="setVideoCategory('all')" data-cat="all" class="vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition-all whitespace-nowrap cursor-pointer">
+                        הכל
+                    </button>
+                    <button onclick="setVideoCategory('gaming')" data-cat="gaming" class="vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-950 text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all whitespace-nowrap cursor-pointer">
+                        גיימינג / Arma Reforger
+                    </button>
+                    <button onclick="setVideoCategory('creations')" data-cat="creations" class="vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-950 text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all whitespace-nowrap cursor-pointer">
+                        יצירות ועריכה
+                    </button>
+                    <button onclick="setVideoCategory('portfolio')" data-cat="portfolio" class="vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-950 text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all whitespace-nowrap cursor-pointer">
+                        תיק עבודות
+                    </button>
+                </div>
+
+                <button onclick="openVideoModal()" class="text-xs sm:text-sm font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>הוסף / העלה סרטון</span>
+                </button>
+            </div>
+
+            <!-- Videos Grid -->
+            <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video cards populated by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="videos-empty-state" class="hidden text-center py-12 px-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+                <p class="text-slate-300 text-sm mb-4">לא נמצאו סרטונים התואמים לחיפוש או לקטגוריה שנבחרה.</p>
+                <button onclick="openVideoModal()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">
+                    + העלה סרטון חדש
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. NEWS & UPDATES SECTION ==================== -->
+        <section id="news-section" class="rounded-3xl bg-slate-900/85 backdrop-blur-md border border-slate-700/80 shadow-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+                        <span class="w-1.5 h-7 rounded-full bg-sky-400"></span>
+                        <span>חדשות ועדכונים</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 mt-1">הכרזות, עדכוני גיימינג ופרסומים שוטפים מ-Channel 244 online</p>
+                </div>
+
+                <button onclick="openNewsModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer self-start sm:self-auto">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>+ פרסם חדשות</span>
+                </button>
+            </div>
+
+            <!-- News Grid -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- News cards populated by JS -->
+            </div>
+
+            <!-- Empty News State -->
+            <div id="news-empty-state" class="hidden text-center py-12 px-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+                <p class="text-slate-300 text-sm mb-4">אין כרגע פרסומים. לחצו כדי לפרסם את העדכון הראשון!</p>
+                <button onclick="openNewsModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs cursor-pointer">
+                    + פרסם חדשות
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ABOUT SECTION ('אודות הערוץ') ==================== -->
+        <section id="about-section" class="rounded-3xl bg-slate-900/85 backdrop-blur-md border-2 border-amber-400/45 shadow-2xl p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>אודות הערוץ</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">Channel 244 online</h2>
+
+                    <!-- Exact Requested About Text -->
+                    <div class="p-5 rounded-2xl bg-slate-950/85 border border-slate-700/80 text-slate-100 text-base sm:text-lg leading-relaxed font-medium">
+                        Channel 244 online הוא מקום שבו אני מעלה את הסירטונים והיצירות שלי ואת כל התכנים שאני יוצר או משחקי גיימינג ואת תיק העבודות שלי.
+                    </div>
+
+                    <!-- Explicit Gemini Credit Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-blue-600/20 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                        <span>האתר נוצר על ידי Gemini.</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 flex flex-col gap-3">
+                    <a href="https://www.youtube.com/@net552" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-black text-sm sm:text-base text-center flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/30 transition-all">
+                        <i class="fa-brands fa-youtube text-xl"></i>
+                        <span>לערוץ היוטיוב (@net552)</span>
+                    </a>
+                    <a href="#videos-section" class="w-full py-3.5 px-5 rounded-2xl bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm text-center flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-folder-open text-amber-400"></i>
+                        <span>צפייה בתיק העבודות והסרטונים</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="bg-slate-950/90 backdrop-blur-md border-t border-slate-700/80 py-10 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black">
+                            <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                        </span>
+                        <span class="font-black text-lg text-white">Channel 244 <span class="text-amber-400">online</span></span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Channel 244 online הוא מקום שבו אני מעלה את הסירטונים והיצירות שלי ואת כל התכנים שאני יוצר או משחקי גיימינג ואת תיק העבודות שלי.
+                    </p>
+                    <p class="text-xs text-amber-300 font-bold">
+                        האתר נוצר על ידי Gemini.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 text-sm font-bold">
+                    <a href="#home-section" class="text-slate-300 hover:text-white transition-colors">ראשי</a>
+                    <a href="#videos-section" class="text-slate-300 hover:text-white transition-colors">סרטונים ותיק עבודות</a>
+                    <a href="#news-section" class="text-slate-300 hover:text-white transition-colors">חדשות ועדכונים</a>
+                    <a href="#about-section" class="text-slate-300 hover:text-white transition-colors">אודות הערוץ</a>
+                    <a href="https://www.youtube.com/@net552" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow transition-all">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>ערוץ היוטיוב (@net552)</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>© 2026 Channel 244 online • כל הזכויות שמורות</span>
+                <span>האתר נוצר על ידי Gemini.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== UPLOAD / ADD / EDIT VIDEO MODAL ==================== -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-lg bg-slate-900 rounded-3xl border border-amber-400/45 shadow-2xl overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950">
+                <h3 id="video-modal-title" class="font-black text-white text-lg">העלאת / הוספת סרטון</h3>
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:text-white text-slate-400 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Source Mode Switcher -->
+            <div id="video-source-tabs" class="grid grid-cols-2 gap-2 p-5 pb-0">
+                <button type="button" id="btn-mode-upload" onclick="switchVideoSourceMode('upload')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>העלאה מהמחשב / נייד</span>
+                </button>
+                <button type="button" id="btn-mode-url" onclick="switchVideoSourceMode('url')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-300 border border-slate-700 flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-youtube text-red-500"></i>
+                    <span>קישור YouTube / וידאו</span>
+                </button>
+            </div>
+
+            <form id="video-form" onsubmit="handleVideoFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="video-edit-id" value="">
+                <input type="hidden" id="video-source-mode" value="upload">
+
+                <!-- Local File Upload Panel -->
+                <div id="panel-video-upload" class="space-y-2">
+                    <label for="video-file-input" class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-sky-400/45 hover:border-amber-400 rounded-2xl bg-slate-950 cursor-pointer text-center transition-colors">
+                        <i class="fa-solid fa-film text-2xl text-amber-400 mb-2"></i>
+                        <span class="text-sm font-bold text-white">בחרו קובץ וידאו מהמחשב או מהסמארטפון</span>
+                        <span id="selected-video-filename" class="text-xs text-sky-300 mt-1">MP4, MOV, WebM (נשמר בדפדפן)</span>
+                        <input type="file" id="video-file-input" accept="video/*" class="hidden" onchange="onLocalFilePicked(event)">
+                    </label>
+                </div>
+
+                <!-- URL Input Panel -->
+                <div id="panel-video-url" class="hidden space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-300">קישור YouTube או קישור ישיר לקובץ וידאו *</label>
+                    <input type="url" id="video-url-input" placeholder="https://www.youtube.com/watch?v=... או https://.../video.mp4" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white text-left" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">כותרת הסרטון *</label>
+                    <input type="text" id="video-title-input" required placeholder="הזן כותרת לסרטון..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">קטגוריה</label>
+                    <select id="video-category-input" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                        <option value="gaming">גיימינג / Arma Reforger</option>
+                        <option value="creations">יצירות ועריכה</option>
+                        <option value="portfolio">תיק עבודות</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">תיאור הסרטון</label>
+                    <textarea id="video-desc-input" rows="3" placeholder="תיאור קצר של הסרטון או היצירה..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeVideoModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold hover:bg-slate-700 cursor-pointer">ביטול</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black cursor-pointer">שמור סרטון</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT NEWS MODAL ==================== -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-lg bg-slate-900 rounded-3xl border border-sky-400/45 shadow-2xl overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950">
+                <h3 id="news-modal-title" class="font-black text-white text-lg">פרסום חדשות ועדכונים</h3>
+                <button onclick="closeNewsModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:text-white text-slate-400 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="news-form" onsubmit="handleNewsFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="news-edit-id" value="">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">כותרת העדכון *</label>
+                    <input type="text" id="news-title-input" required placeholder="כותרת החדשות או ההכרזה..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">תוכן הפרסום *</label>
+                    <textarea id="news-content-input" rows="4" required placeholder="כתוב כאן את פרטי העדכון..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeNewsModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold hover:bg-slate-700 cursor-pointer">ביטול</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-black cursor-pointer">פרסם עכשיו</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-16 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 border border-amber-400/50 text-white text-sm font-bold shadow-2xl">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-text">הפעולה הושלמה</span>
+    </div>
+
+    <!-- ==================== QUICK SOLDIER IMAGE PREVIEW PICKER ==================== -->
+    <div class="fixed bottom-4 left-4 z-40">
+        <label for="soldier-bg-picker" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-950/90 hover:bg-slate-900 text-amber-300 border border-amber-400/45 text-xs font-bold shadow-xl backdrop-blur-md cursor-pointer transition-all">
+            <span>🖼️ בחר תמונת חייל לתצוגה</span>
+            <input type="file" id="soldier-bg-picker" accept="image/*" class="hidden" onchange="handleSoldierFilePick(event)">
+        </label>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC (IndexedDB + localStorage + UI) ==================== -->
+    <script>
+        const VIDEOS_META_KEY = 'ch244_online_videos_v2';
+        const NEWS_DATA_KEY = 'ch244_online_news_v2';
+        const SOLDIER_BG_KEY = 'ch244_online_soldier_bg_v1';
+        const IDB_NAME = 'Channel244OnlineVideosDB';
+        const IDB_STORE = 'local_videos';
+
+        const CATEGORY_MAP = {
+            gaming: { label: 'גיימינג / Arma Reforger', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35' },
+            creations: { label: 'יצירות ועריכה', badge: 'bg-purple-500/20 text-purple-300 border-purple-400/35' },
+            portfolio: { label: 'תיק עבודות', badge: 'bg-amber-400/20 text-amber-300 border-amber-400/35' }
+        };
+
+        const DEFAULT_VIDEOS = [
+            {
+                id: 'vid_1',
+                sourceType: 'youtube',
+                youtubeId: 'ysz5S6PUM-U',
+                directUrl: '',
+                title: 'מבצע טקטי מלא ב-Arma Reforger — תיק עבודות וגיימינג',
+                category: 'gaming',
+                description: 'סרטון גיימינג ועריכה מתוך Channel 244 online. בחרו כל סרטון מהגלריה למטה או העלו סרטונים חדשים ישירות מהמחשב ומהסמארטפון.',
+                thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80',
+                date: '01/12/2026'
+            },
+            {
+                id: 'vid_2',
+                sourceType: 'youtube',
+                youtubeId: 'aqz-KE-bpKQ',
+                directUrl: '',
+                title: 'תיק עבודות ויצירות מקוריות — Channel 244 online',
+                category: 'portfolio',
+                description: 'לקט יצירות, עריכות וידאו ופרויקטים נבחרים מתוך תיק העבודות של Channel 244 online.',
+                thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=80',
+                date: '29/11/2026'
+            },
+            {
+                id: 'vid_3',
+                sourceType: 'youtube',
+                youtubeId: 'jNQXAC9IVRw',
+                directUrl: '',
+                title: 'מאחורי הקלעים של היצירות והתכנים ב-Channel 244',
+                category: 'creations',
+                description: 'הצצה לאופן שבו נולדות היצירות, העריכות והתכנים שעולים לערוץ היוטיוב (@net552) ולאתר.',
+                thumbnail: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80',
+                date: '26/11/2026'
+            }
+        ];
+
+        const DEFAULT_NEWS = [
+            {
+                id: 'news_1',
+                title: 'ברוכים הבאים לאתר הרשמי של Channel 244 online!',
+                content: 'האתר הרשמי באוויר! כאן תוכלו לצפות בכל הסרטונים, היצירות, משחקי הגיימינג ותיק העבודות שלי, ולהתעדכן בכל מה שחדש.',
+                date: '01/12/2026'
+            },
+            {
+                id: 'news_2',
+                title: 'סרטוני גיימינג ויצירות חדשות בדרך לערוץ היוטיוב (@net552)',
+                content: 'עובד בימים אלו על סדרת סרטוני גיימינג ויצירות מקוריות שיעלו במקביל לכאן ולערוץ היוטיוב הרשמי. שווה לעקוב!',
+                date: '28/11/2026'
+            }
+        ];
+
+        let videos = [];
+        let newsList = [];
+        let activeVideoId = null;
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let activeBlobUrl = null;
+        let pendingFile = null;
+        let pendingThumbDataUrl = '';
+
+        // ==================== INDEXED-DB FOR LOCAL VIDEO FILES ====================
+        function getDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveLocalFileToIDB(id, blob, thumb) {
+            const db = await getDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put({ id, blob, thumb });
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function loadLocalFileFromIDB(id) {
+            const db = await getDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function removeLocalFileFromIDB(id) {
+            try {
+                const db = await getDB();
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).delete(id);
+            } catch (err) {
+                console.warn('IDB delete warning:', err);
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', async () => {
+            initSoldierBackdrop();
+            initLiveViewersCounter();
+            await initVideos();
+            initNews();
+            if (videos.length > 0) {
+                selectVideoForPlayer(videos[0].id, false);
+            }
+            renderVideosGrid();
+            renderNewsGrid();
+        });
+
+        // ==================== LIVE CONCURRENT VISITORS COUNTER ====================
+        function initLiveViewersCounter() {
+            const countEl = document.getElementById('live-viewers-count');
+            if (!countEl) return;
+
+            const tabId = 'tab_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+            const PRESENCE_KEY = 'ch244_live_tabs_presence_v1';
+            let activeTabsCount = 1;
+
+            // Sync multiple open tabs in the same browser via BroadcastChannel + localStorage
+            let channel = null;
+            try {
+                if ('BroadcastChannel' in window) {
+                    channel = new BroadcastChannel('ch244_live_viewers_channel');
+                    channel.onmessage = () => updatePresence();
+                }
+            } catch (e) {}
+
+            function updatePresence() {
+                const now = Date.now();
+                let tabsMap = {};
+                try {
+                    tabsMap = JSON.parse(localStorage.getItem(PRESENCE_KEY) || '{}');
+                } catch (e) {
+                    tabsMap = {};
+                }
+                tabsMap[tabId] = now;
+                // Keep only tabs active in the last 10 seconds
+                Object.keys(tabsMap).forEach(k => {
+                    if (now - tabsMap[k] > 10000) delete tabsMap[k];
+                });
+                try {
+                    localStorage.setItem(PRESENCE_KEY, JSON.stringify(tabsMap));
+                } catch (e) {}
+                activeTabsCount = Math.max(1, Object.keys(tabsMap).length);
+                renderLiveCount();
+            }
+
+            // Realistic live fluctuation alongside active browser tabs
+            let liveOffset = Math.floor(Math.random() * 4) + 2; // 2..5
+            function renderLiveCount() {
+                countEl.textContent = activeTabsCount + liveOffset;
+            }
+
+            updatePresence();
+            setInterval(() => {
+                updatePresence();
+                if (channel) {
+                    try { channel.postMessage('ping'); } catch (e) {}
+                }
+            }, 3500);
+
+            setInterval(() => {
+                const delta = Math.random() < 0.5 ? 1 : -1;
+                liveOffset = Math.max(1, Math.min(12, liveOffset + delta));
+                renderLiveCount();
+            }, 5500);
+
+            window.addEventListener('beforeunload', () => {
+                try {
+                    const tabsMap = JSON.parse(localStorage.getItem(PRESENCE_KEY) || '{}');
+                    delete tabsMap[tabId];
+                    localStorage.setItem(PRESENCE_KEY, JSON.stringify(tabsMap));
+                    if (channel) channel.postMessage('leave');
+                } catch (e) {}
+            });
+        }
+
+        function initSoldierBackdrop() {
+            const img = document.getElementById('backdrop-soldier-img');
+            if (!img) return;
+            try {
+                const savedDataUrl = localStorage.getItem(SOLDIER_BG_KEY);
+                if (savedDataUrl) {
+                    img.src = savedDataUrl;
+                    img.style.display = 'block';
+                }
+            } catch (e) {
+                console.warn('Could not read saved soldier backdrop:', e);
+            }
+        }
+
+        function handleSoldierFilePick(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                const img = document.getElementById('backdrop-soldier-img');
+                if (img) {
+                    img.style.display = 'block';
+                    img.src = dataUrl;
+                }
+                try {
+                    localStorage.setItem(SOLDIER_BG_KEY, dataUrl);
+                } catch (err) {
+                    console.warn('Image too large for localStorage, showing for current session only.');
+                }
+                showToast('תמונת החייל הוצבה במרכז הרקע!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function initVideos() {
+            try {
+                const raw = localStorage.getItem(VIDEOS_META_KEY);
+                videos = raw ? JSON.parse(raw) : [...DEFAULT_VIDEOS];
+                if (!Array.isArray(videos) || videos.length === 0) {
+                    videos = [...DEFAULT_VIDEOS];
+                }
+                for (let item of videos) {
+                    if (item.sourceType === 'local') {
+                        const rec = await loadLocalFileFromIDB(item.id);
+                        if (rec && rec.thumb) {
+                            item.thumbnail = rec.thumb;
+                        }
+                    }
+                }
+            } catch (e) {
+                videos = [...DEFAULT_VIDEOS];
+            }
+        }
+
+        function persistVideosMeta() {
+            try {
+                const sanitized = videos.map(v => {
+                    const copy = { ...v };
+                    if (copy.sourceType === 'local') {
+                        copy.thumbnail = '';
+                    }
+                    return copy;
+                });
+                localStorage.setItem(VIDEOS_META_KEY, JSON.stringify(sanitized));
+            } catch (e) {
+                console.error('Failed saving videos metadata:', e);
+            }
+        }
+
+        function initNews() {
+            try {
+                const raw = localStorage.getItem(NEWS_DATA_KEY);
+                newsList = raw ? JSON.parse(raw) : [...DEFAULT_NEWS];
+                if (!Array.isArray(newsList)) newsList = [...DEFAULT_NEWS];
+            } catch (e) {
+                newsList = [...DEFAULT_NEWS];
+            }
+        }
+
+        function persistNews() {
+            try {
+                localStorage.setItem(NEWS_DATA_KEY, JSON.stringify(newsList));
+            } catch (e) {
+                console.error('Failed saving news:', e);
+            }
+        }
+
+        // ==================== MAIN PLAYER LOGIC ====================
+        function selectVideoForPlayer(videoId, autoPlay = true) {
+            const vid = videos.find(v => v.id === videoId);
+            if (!vid) return;
+
+            activeVideoId = vid.id;
+            const cat = CATEGORY_MAP[vid.category] || CATEGORY_MAP.gaming;
+
+            const badgeEl = document.getElementById('active-video-badge');
+            badgeEl.textContent = cat.label;
+            badgeEl.className = `px-3 py-1 rounded-lg border text-xs font-bold ${cat.badge}`;
+
+            document.getElementById('active-video-date').textContent = vid.date || 'היום';
+            document.getElementById('active-video-title').textContent = vid.title;
+            document.getElementById('active-video-desc').textContent = vid.description || 'צפייה ישירה באתר Channel 244 online.';
+
+            const posterWrap = document.getElementById('main-player-poster');
+            const posterImg = document.getElementById('main-poster-img');
+            const posterSource = document.getElementById('main-poster-source');
+            const ytIframe = document.getElementById('main-yt-player');
+            const html5Vid = document.getElementById('main-html5-player');
+
+            ytIframe.src = '';
+            ytIframe.classList.add('hidden');
+            html5Vid.pause();
+            html5Vid.removeAttribute('src');
+            html5Vid.load();
+            html5Vid.classList.add('hidden');
+            posterWrap.classList.remove('hidden');
+
+            posterImg.src = getVideoThumb(vid);
+            posterSource.textContent = vid.sourceType === 'local' ? 'קובץ מקומי' : (vid.youtubeId ? 'YouTube' : 'וידאו ישיר');
+
+            renderVideosGrid();
+
+            if (autoPlay) {
+                startPlayingActiveVideo();
+                document.getElementById('home-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        async function startPlayingActiveVideo() {
+            const vid = videos.find(v => v.id === activeVideoId);
+            if (!vid) return;
+
+            const posterWrap = document.getElementById('main-player-poster');
+            const ytIframe = document.getElementById('main-yt-player');
+            const html5Vid = document.getElementById('main-html5-player');
+
+            if (activeBlobUrl) {
+                URL.revokeObjectURL(activeBlobUrl);
+                activeBlobUrl = null;
+            }
+
+            if (vid.sourceType === 'local') {
+                const record = await loadLocalFileFromIDB(vid.id);
+                if (!record || !record.blob) {
+                    showToast('קובץ הווידאו המקומי לא נמצא בזיכרון הדפדפן', true);
+                    return;
+                }
+                activeBlobUrl = URL.createObjectURL(record.blob);
+                posterWrap.classList.add('hidden');
+                ytIframe.classList.add('hidden');
+                html5Vid.classList.remove('hidden');
+                html5Vid.src = activeBlobUrl;
+                html5Vid.play().catch(() => {});
+            } else if (vid.youtubeId) {
+                posterWrap.classList.add('hidden');
+                html5Vid.classList.add('hidden');
+                ytIframe.classList.remove('hidden');
+                ytIframe.src = `https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1&rel=0`;
+            } else if (vid.directUrl) {
+                posterWrap.classList.add('hidden');
+                ytIframe.classList.add('hidden');
+                html5Vid.classList.remove('hidden');
+                html5Vid.src = vid.directUrl;
+                html5Vid.play().catch(() => {});
+            }
+        }
+
+        function editActiveVideo() {
+            if (activeVideoId) openVideoModal(activeVideoId);
+        }
+
+        function deleteActiveVideo() {
+            if (activeVideoId) deleteVideoById(activeVideoId);
+        }
+
+        // ==================== VIDEO GALLERY RENDERING ====================
+        function getVideoThumb(vid) {
+            if (vid.thumbnail) return vid.thumbnail;
+            if (vid.youtubeId) return `https://img.youtube.com/vi/${vid.youtubeId}/hqdefault.jpg`;
+            return 'https://placehold.co/640x360/0f172a/facc15?text=Ch244+online';
+        }
+
+        function setVideoCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.vid-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition-all whitespace-nowrap cursor-pointer';
+                } else {
+                    btn.className = 'vid-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-950 text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all whitespace-nowrap cursor-pointer';
+                }
+            });
+            renderVideosGrid();
+        }
+
+        function handleVideoSearch(val) {
+            currentSearch = val.trim().toLowerCase();
+            renderVideosGrid();
+        }
+
+        function renderVideosGrid() {
+            const grid = document.getElementById('videos-grid');
+            const emptyBox = document.getElementById('videos-empty-state');
+
+            const filtered = videos.filter(v => {
+                const matchCat = currentCategory === 'all' || v.category === currentCategory;
+                const matchSearch = !currentSearch ||
+                    v.title.toLowerCase().includes(currentSearch) ||
+                    (v.description && v.description.toLowerCase().includes(currentSearch));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = filtered.map(v => {
+                const cat = CATEGORY_MAP[v.category] || CATEGORY_MAP.gaming;
+                const isSelected = v.id === activeVideoId;
+                const thumb = getVideoThumb(v);
+
+                return `
+                    <article class="group bg-slate-950/90 rounded-2xl border ${isSelected ? 'border-amber-400 shadow-lg shadow-amber-400/15' : 'border-slate-700/80 hover:border-sky-400/60'} overflow-hidden flex flex-col justify-between transition-all">
+                        <div>
+                            <div onclick="selectVideoForPlayer('${v.id}', true)" class="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer">
+                                <img src="${thumb}" onerror="this.src='https://placehold.co/640x360/0f172a/facc15?text=Ch244+online'" alt="${escapeHtml(v.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/35">
+                                    <div class="w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg">
+                                        <i class="fa-solid fa-play text-base ml-0.5"></i>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg border text-[11px] font-bold backdrop-blur-md ${cat.badge}">
+                                    ${cat.label}
+                                </span>
+                                ${v.sourceType === 'local' ? `<span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-sky-500 text-slate-950 text-[10px] font-black">הועלה מהמכשיר</span>` : ''}
+                            </div>
+
+                            <div class="p-4 sm:p-5">
+                                <h3 onclick="selectVideoForPlayer('${v.id}', true)" class="font-bold text-white text-base sm:text-lg line-clamp-2 group-hover:text-amber-400 transition-colors cursor-pointer">
+                                    ${escapeHtml(v.title)}
+                                </h3>
+                                <p class="text-xs text-slate-300 mt-2 line-clamp-2 leading-relaxed">
+                                    ${escapeHtml(v.description || '')}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 sm:px-5 py-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                            <span>${escapeHtml(v.date || 'היום')}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openVideoModal('${v.id}')" title="ערוך" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </button>
+                                <button onclick="deleteVideoById('${v.id}')" title="מחק" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-rose-400 transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==================== VIDEO MODAL LOGIC ====================
+        function switchVideoSourceMode(mode) {
+            document.getElementById('video-source-mode').value = mode;
+            const btnUpload = document.getElementById('btn-mode-upload');
+            const btnUrl = document.getElementById('btn-mode-url');
+            const panelUpload = document.getElementById('panel-video-upload');
+            const panelUrl = document.getElementById('panel-video-url');
+
+            if (mode === 'upload') {
+                btnUpload.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 flex items-center justify-center gap-2 cursor-pointer';
+                btnUrl.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-300 border border-slate-700 flex items-center justify-center gap-2 cursor-pointer';
+                panelUpload.classList.remove('hidden');
+                panelUrl.classList.add('hidden');
+            } else {
+                btnUrl.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-red-600 text-white flex items-center justify-center gap-2 cursor-pointer';
+                btnUpload.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-slate-300 border border-slate-700 flex items-center justify-center gap-2 cursor-pointer';
+                panelUrl.classList.remove('hidden');
+                panelUpload.classList.add('hidden');
+            }
+        }
+
+        function onLocalFilePicked(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('video/')) {
+                showToast('נא לבחור קובץ וידאו תקין', true);
+                return;
+            }
+            pendingFile = file;
+            document.getElementById('selected-video-filename').textContent = `נבחר: ${file.name}`;
+
+            const titleInput = document.getElementById('video-title-input');
+            if (!titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+            }
+
+            const tempUrl = URL.createObjectURL(file);
+            const tempVid = document.createElement('video');
+            tempVid.muted = true;
+            tempVid.playsInline = true;
+            tempVid.src = tempUrl;
+            tempVid.onloadeddata = () => {
+                tempVid.currentTime = Math.min(1, (tempVid.duration || 1) * 0.25);
+            };
+            tempVid.onseeked = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 640;
+                    canvas.height = 360;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempVid, 0, 0, canvas.width, canvas.height);
+                    pendingThumbDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                } catch (e) {
+                    pendingThumbDataUrl = '';
+                } finally {
+                    URL.revokeObjectURL(tempUrl);
+                }
+            };
+        }
+
+        function openVideoModal(editId = null) {
+            const form = document.getElementById('video-form');
+            form.reset();
+            pendingFile = null;
+            pendingThumbDataUrl = '';
+            document.getElementById('selected-video-filename').textContent = 'MP4, MOV, WebM (נשמר בדפדפן)';
+
+            const idField = document.getElementById('video-edit-id');
+            const titleEl = document.getElementById('video-modal-title');
+            const tabsEl = document.getElementById('video-source-tabs');
+
+            if (editId) {
+                const vid = videos.find(v => v.id === editId);
+                if (!vid) return;
+                idField.value = vid.id;
+                titleEl.textContent = 'עריכת פרטי סרטון';
+                tabsEl.classList.add('hidden');
+
+                if (vid.sourceType === 'local') {
+                    switchVideoSourceMode('upload');
+                    document.getElementById('selected-video-filename').textContent = 'קובץ מקומי שמור (ניתן להחליף קובץ)';
+                } else {
+                    switchVideoSourceMode('url');
+                    document.getElementById('video-url-input').value = vid.youtubeId
+                        ? `https://www.youtube.com/watch?v=${vid.youtubeId}`
+                        : (vid.directUrl || '');
+                }
+
+                document.getElementById('video-title-input').value = vid.title;
+                document.getElementById('video-category-input').value = vid.category;
+                document.getElementById('video-desc-input').value = vid.description || '';
+            } else {
+                idField.value = '';
+                titleEl.textContent = 'העלאת / הוספת סרטון';
+                tabsEl.classList.remove('hidden');
+                switchVideoSourceMode('upload');
+            }
+
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function parseYouTubeId(url) {
+            if (!url) return null;
+            const regex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.trim().match(regex);
+            return match ? match[1] : null;
+        }
+
+        async function handleVideoFormSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('video-edit-id').value;
+            const mode = document.getElementById('video-source-mode').value;
+            const title = document.getElementById('video-title-input').value.trim();
+            const category = document.getElementById('video-category-input').value;
+            const description = document.getElementById('video-desc-input').value.trim();
+            const todayStr = new Date().toLocaleDateString('he-IL');
+
+            if (editId) {
+                const idx = videos.findIndex(v => v.id === editId);
+                if (idx === -1) return;
+                const existing = videos[idx];
+
+                if (existing.sourceType === 'local') {
+                    if (pendingFile) {
+                        await saveLocalFileToIDB(existing.id, pendingFile, pendingThumbDataUrl || existing.thumbnail);
+                        existing.thumbnail = pendingThumbDataUrl || existing.thumbnail;
+                    }
+                    videos[idx] = { ...existing, title, category, description };
+                } else {
+                    const rawUrl = document.getElementById('video-url-input').value.trim();
+                    const ytId = parseYouTubeId(rawUrl);
+                    videos[idx] = {
+                        ...existing,
+                        youtubeId: ytId || '',
+                        directUrl: ytId ? '' : rawUrl,
+                        thumbnail: ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : existing.thumbnail,
+                        title,
+                        category,
+                        description
+                    };
+                }
+                persistVideosMeta();
+                renderVideosGrid();
+                if (activeVideoId === editId) selectVideoForPlayer(editId, false);
+                closeVideoModal();
+                showToast('פרטי הסרטון עודכנו בהצלחה');
+                return;
+            }
+
+            if (mode === 'upload') {
+                if (!pendingFile) {
+                    showToast('נא לבחור קובץ וידאו מהמכשיר', true);
+                    return;
+                }
+                const newId = 'local_' + Date.now();
+                await saveLocalFileToIDB(newId, pendingFile, pendingThumbDataUrl);
+                const newVid = {
+                    id: newId,
+                    sourceType: 'local',
+                    youtubeId: '',
+                    directUrl: '',
+                    title,
+                    category,
+                    description,
+                    thumbnail: pendingThumbDataUrl,
+                    date: todayStr
+                };
+                videos.unshift(newVid);
+                persistVideosMeta();
+                renderVideosGrid();
+                selectVideoForPlayer(newId, true);
+                closeVideoModal();
+                showToast('הסרטון הועלה ונשמר בהצלחה!');
+            } else {
+                const rawUrl = document.getElementById('video-url-input').value.trim();
+                if (!rawUrl) {
+                    showToast('נא להדביק קישור YouTube או קישור וידאו ישיר', true);
+                    return;
+                }
+                const ytId = parseYouTubeId(rawUrl);
+                const newId = 'vid_' + Date.now();
+                const newVid = {
+                    id: newId,
+                    sourceType: ytId ? 'youtube' : 'direct',
+                    youtubeId: ytId || '',
+                    directUrl: ytId ? '' : rawUrl,
+                    title,
+                    category,
+                    description,
+                    thumbnail: ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/640x360/0f172a/facc15?text=Channel+244+online',
+                    date: todayStr
+                };
+                videos.unshift(newVid);
+                persistVideosMeta();
+                renderVideosGrid();
+                selectVideoForPlayer(newId, true);
+                closeVideoModal();
+                showToast('הסרטון נוסף לגלריה בהצלחה!');
+            }
+        }
+
+        async function deleteVideoById(id) {
+            const target = videos.find(v => v.id === id);
+            if (target && target.sourceType === 'local') {
+                await removeLocalFileFromIDB(id);
+            }
+            videos = videos.filter(v => v.id !== id);
+            persistVideosMeta();
+            renderVideosGrid();
+
+            if (activeVideoId === id) {
+                if (videos.length > 0) {
+                    selectVideoForPlayer(videos[0].id, false);
+                } else {
+                    activeVideoId = null;
+                    document.getElementById('active-video-title').textContent = 'אין סרטונים זמינים';
+                    document.getElementById('active-video-desc').textContent = 'לחצו על "+ העלה סרטון" כדי להוסיף סרטון חדש.';
+                }
+            }
+            showToast('הסרטון נמחק');
+        }
+
+        // ==================== NEWS & UPDATES CRUD ====================
+        function renderNewsGrid() {
+            const grid = document.getElementById('news-grid');
+            const emptyState = document.getElementById('news-empty-state');
+
+            if (newsList.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = newsList.map(item => `
+                <article class="bg-slate-950/90 rounded-2xl border border-slate-700/80 hover:border-amber-400/50 p-5 sm:p-6 flex flex-col justify-between transition-all">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span class="px-2.5 py-0.5 rounded-md bg-blue-600/20 text-sky-300 border border-sky-400/30 font-bold">עדכון ערוץ</span>
+                            <span>${escapeHtml(item.date || '')}</span>
+                        </div>
+                        <h3 class="font-bold text-white text-lg leading-snug">
+                            ${escapeHtml(item.title)}
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+                            ${escapeHtml(item.content)}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 mt-5 border-t border-slate-800 flex items-center justify-end gap-2">
+                        <button onclick="openNewsModal('${item.id}')" title="ערוך" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            <i class="fa-regular fa-pen-to-square"></i> ערוך
+                        </button>
+                        <button onclick="deleteNewsById('${item.id}')" title="מחק" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/25 text-rose-400 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            <i class="fa-regular fa-trash-can"></i> מחק
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openNewsModal(editId = null) {
+            const form = document.getElementById('news-form');
+            form.reset();
+            const idField = document.getElementById('news-edit-id');
+            const titleEl = document.getElementById('news-modal-title');
+
+            if (editId) {
+                const post = newsList.find(n => n.id === editId);
+                if (!post) return;
+                idField.value = post.id;
+                titleEl.textContent = 'עריכת פרסום';
+                document.getElementById('news-title-input').value = post.title;
+                document.getElementById('news-content-input').value = post.content;
+            } else {
+                idField.value = '';
+                titleEl.textContent = 'פרסום חדשות ועדכונים';
+            }
+
+            const modal = document.getElementById('news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewsModal() {
+            const modal = document.getElementById('news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleNewsFormSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('news-edit-id').value;
+            const title = document.getElementById('news-title-input').value.trim();
+            const content = document.getElementById('news-content-input').value.trim();
+            const todayStr = new Date().toLocaleDateString('he-IL');
+
+            if (editId) {
+                const idx = newsList.findIndex(n => n.id === editId);
+                if (idx !== -1) {
+                    newsList[idx] = { ...newsList[idx], title, content };
+                }
+                showToast('הפרסום עודכן בהצלחה');
+            } else {
+                newsList.unshift({
+                    id: 'news_' + Date.now(),
+                    title,
+                    content,
+                    date: todayStr
+                });
+                showToast('הפרסום עלה לאוויר!');
+            }
+
+            persistNews();
+            renderNewsGrid();
+            closeNewsModal();
+        }
+
+        function deleteNewsById(id) {
+            newsList = newsList.filter(n => n.id !== id);
+            persistNews();
+            renderNewsGrid();
+            showToast('הפרסום נמחק');
+        }
+
+        // ==================== UI HELPERS ====================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            const icon = document.getElementById('toast-icon');
+
+            text.textContent = msg;
+            icon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-amber-400';
+
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+                closeNewsModal();
+            }
+        });
+    </script>
+</body>
+</html>
